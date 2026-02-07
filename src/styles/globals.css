@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm, cozy light theme */
+    --background: 40 33% 98%;
+    --foreground: 30 20% 15%;
+    --card: 40 40% 96%;
+    --card-foreground: 30 20% 15%;
+    --primary: 28 60% 45%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 30 20% 25%;
+    --muted: 35 25% 92%;
+    --muted-foreground: 30 15% 50%;
+    --accent: 28 45% 88%;
+    --accent-foreground: 28 60% 35%;
+    --border: 35 20% 88%;
+    --ring: 28 60% 45%;
+    --radius: 1rem;
+
+    /* Custom colors */
+    --warm-50: 39 70% 97%;
+    --warm-100: 38 60% 94%;
+    --warm-200: 36 50% 88%;
+    --warm-300: 34 40% 78%;
+    --warm-400: 30 35% 60%;
+    --warm-500: 28 40% 45%;
+    --warm-600: 25 45% 35%;
+    --warm-700: 22 50% 25%;
+    --warm-800: 20 55% 18%;
+    --warm-900: 18 60% 12%;
+  }
+
+  .dark {
+    /* Cozy dark theme - warm undertones */
+    --background: 25 25% 9%;
+    --foreground: 35 30% 90%;
+    --card: 25 20% 12%;
+    --card-foreground: 35 30% 90%;
+    --primary: 32 70% 55%;
+    --primary-foreground: 25 25% 9%;
+    --secondary: 25 18% 18%;
+    --secondary-foreground: 35 25% 85%;
+    --muted: 25 15% 16%;
+    --muted-foreground: 30 15% 55%;
+    --accent: 28 30% 20%;
+    --accent-foreground: 32 70% 60%;
+    --border: 25 15% 18%;
+    --ring: 32 70% 55%;
+  }
+
+  .sepia {
+    /* Classic sepia for reading */
+    --background: 39 55% 93%;
+    --foreground: 25 35% 20%;
+    --card: 38 50% 90%;
+    --card-foreground: 25 35% 20%;
+    --primary: 25 50% 35%;
+    --primary-foreground: 39 55% 95%;
+    --secondary: 37 45% 86%;
+    --secondary-foreground: 25 35% 25%;
+    --muted: 36 40% 84%;
+    --muted-foreground: 25 25% 45%;
+    --accent: 35 45% 82%;
+    --accent-foreground: 25 50% 30%;
+    --border: 35 35% 80%;
+    --ring: 25 50% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Elegant selection */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-lg shadow-black/5;
+  }
+
+  /* Soft hover effect */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-xl shadow-black/10;
+  }
+
+  /* Cozy button */
+  .btn-cozy {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           font-medium text-sm transition-all duration-200
+           bg-primary text-primary-foreground
+           hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20
+           active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl
+           font-medium text-sm transition-all duration-200
+           text-muted-foreground hover:text-foreground hover:bg-muted
+           active:scale-[0.98];
+  }
+
+  /* Elegant input */
+  .input-cozy {
+    @apply w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50
+           text-foreground placeholder:text-muted-foreground/60
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50
+           transition-all duration-200;
+  }
+
+  /* Book cover placeholder gradient */
+  .book-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--warm-200)) 0%,
+      hsl(var(--warm-300)) 50%,
+      hsl(var(--warm-200)) 100%
+    );
+  }
+
+  /* Reading progress bar */
+  .progress-cozy {
+    @apply h-1 bg-muted rounded-full overflow-hidden;
+  }
+  .progress-cozy-fill {
+    @apply h-full bg-gradient-to-r from-primary/80 to-primary rounded-full
+           transition-all duration-500 ease-out;
+  }
+}
+
+/* Custom scrollbar - minimal & elegant */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Subtle grain texture overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ReactReader navigation buttons */
+.epub-container {
+  position: relative;
+}
+
+/* Style the navigation arrows */
+.epub-container button {
+  opacity: 0.6 !important;
+  transition: opacity 0.2s !important;
+}
+
+.epub-container button:hover {
+  opacity: 1 !important;
+}
+
+/* Ensure navigation areas are clickable */
+.epub-container > div {
+  z-index: 1;
+}
+
+/* Dark mode support for reader navigation */
+.dark .epub-container button {
+  filter: invert(1);
+}
